@@ -13,6 +13,7 @@ import Area3d from "./components/Area3d";
 import AmbientVideo from "./components/AmbientVideo";
 import Slider from "./components/Slider";
 import Pessoas from "./components/Pessoas";
+import Team from "./components/Team";
 import VideoPlayer from "./components/VideoPlayer";
 import {
   Banner,
@@ -29,14 +30,6 @@ const components = [
   ["Buzzers", "Oferecem alertas sonoros."],
   ["Motores de vibração", "Transformam a detecção em um alerta tátil."],
   ["Conexão USB", "Fornece energia ao dispositivo."],
-];
-
-const team = [
-  ["Caio Laurini", "Documentador"],
-  ["Dony Silva", "Programador"],
-  ["Enzo Yuri", "Designer"],
-  ["Esther Vicente", "Modeladora 3D"],
-  ["Julia Alves", "Pesquisadora"],
 ];
 
 export default function App() {
@@ -201,15 +194,7 @@ export default function App() {
             title="Equipe OIO"
             description="As pessoas por trás da documentação, da programação, do design e da modelagem do OIO."
           />
-          <div className="team__grid">
-            {team.map(([name, role]) => (
-              <article key={role}>
-                <MediaPlaceholder />
-                <h3>{name}</h3>
-                <p>{role}</p>
-              </article>
-            ))}
-          </div>
+          <Team />
         </section>
 
         <Faq />

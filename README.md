@@ -24,4 +24,6 @@ Importe este repositório na Vercel. Use o preset **Vite**, o comando de build `
 
 ## Ajustes restantes
 
-Consulte `ACESSIBILIDADE_PENDENTE.md` para a revisão de conteúdo, mídia e acessibilidade antes da publicação definitiva. O formulário de contato usa o FormSubmit para entregar mensagens a `oiosensorial@gmail.com`. Antes da primeira entrega, confirme o link de ativação enviado pelo FormSubmit para essa caixa. O serviço processa os dados enviados pelos visitantes.
+Consulte `ACESSIBILIDADE_PENDENTE.md` para a revisão de conteúdo, mídia e acessibilidade antes da publicação definitiva. O formulário de contato usa o FormSubmit para entregar mensagens a `oiosensorial@gmail.com` e informa a URL `https://oiosensorial.vercel.app/#contato`. O teste no domínio oficial ainda retornou `needs Activation`: abra o e-mail de ativação enviado pelo FormSubmit para essa caixa e confirme o formulário antes de testar a entrega. O serviço processa os dados enviados pelos visitantes.
+
+Os perfis da equipe ficam em `src/components/Team.jsx`. Os perfis de Instagram estão cadastrados; as fotos ainda não foram fornecidas e os textos pessoais estão temporariamente em lorem ipsum, conforme combinado com a equipe.

@@ -23,6 +23,7 @@ export default function Contact() {
           email: String(fields.get("email") || "").trim(),
           _replyto: String(fields.get("email") || "").trim(),
           _subject: `[OIO] ${String(fields.get("subject") || "").trim()}`,
+          _url: "https://oiosensorial.vercel.app/#contato",
           Assunto: String(fields.get("subject") || "").trim(),
           Mensagem: String(fields.get("message") || "").trim(),
           _honey: "",
@@ -57,7 +58,6 @@ export default function Contact() {
           <input className="contact__honeypot" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <button className="button" type="submit" disabled={status === "sending"}>{status === "sending" ? "ENVIANDO..." : "ENVIAR"}</button>
           {notice && <p className="contact__notice" role={status === "error" ? "alert" : "status"}>{notice}</p>}
-          <p className="contact__privacy">O envio é feito pelo FormSubmit. Seu e-mail e sua mensagem são encaminhados à equipe do OIO para resposta.</p>
         </form>
       </div>
     </section>

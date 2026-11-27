@@ -18,6 +18,7 @@
   background: #080808;
 }
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
 }
@@ -400,9 +401,35 @@ section[id] {
   margin: 60px auto 0;
   text-align: center;
 }
-.team__grid .media-placeholder {
+.team__card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.team__card:hover .team__portrait,
+.team__card:focus-visible .team__portrait {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .15);
+}
+.team__card:focus-visible { outline: 2px solid #080808; outline-offset: 8px; }
+.team__portrait {
   width: 100%;
   aspect-ratio: 1;
+  border-radius: 20px;
+  object-fit: cover;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.team__portrait--empty {
+  display: grid;
+  place-items: center;
+  background: #eee;
+  color: #555;
+  font: 600 clamp(32px, 5vw, 64px) "Montserrat", sans-serif;
 }
 .team__grid h3 {
   margin-top: 20px;
@@ -418,6 +445,52 @@ section[id] {
   margin: 60px auto 0;
   text-align: center;
 }
+.team__dialog {
+  width: min(760px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  color: #080808;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
+}
+.team__dialog::backdrop { background: rgba(0, 0, 0, .62); }
+.team__dialog-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: 32px;
+}
+.team__portrait--large { width: 100%; max-height: 460px; }
+.team__dialog-copy { min-width: 0; padding-right: 16px; }
+.team__dialog-copy h2 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; }
+.team__dialog-copy p { margin-top: 12px; }
+.team__dialog-role { font-weight: 600; }
+.team__dialog-bio { line-height: 1.5; }
+.team__dialog-copy a { display: inline-flex; align-items: center; gap: 9px; margin-top: 24px; color: #080808; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.team__dialog-copy a svg { flex: none; width: 22px; height: 22px; }
+.team__dialog-close {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f1f1;
+  color: #080808;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+.team__dialog-close:focus-visible,
+.team__dialog-copy a:focus-visible { outline: 2px solid #080808; outline-offset: 3px; }
 
 @media (max-width: 1100px) {
   :root { --page-gutter: 40px; --section-space: 120px; }
@@ -489,5 +562,8 @@ section[id] {
   .comparison__banner::after { background: rgba(0, 0, 0, .48); }
   .comparison__banner h3 { font-size: 28px; }
   .team__grid { width: calc(100% - var(--page-gutter) * 2); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .team__dialog-content { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+  .team__portrait--large { max-height: min(42dvh, 320px); }
+  .team__dialog-copy { padding: 0 4px 8px; }
   .team__afterword { width: calc(100% - var(--page-gutter) * 2); min-height: 0; margin-top: 40px; }
 }
