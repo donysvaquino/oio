@@ -1,7 +1,7 @@
 section.close-up {
   --slider-card-width: min(942px, 62.3vw);
   --slider-gap: 48px;
-  margin-top: 10vh;
+  margin-top: var(--section-space);
   width: 100%;
   display: flex;
   align-items: center;
@@ -10,7 +10,7 @@ section.close-up {
   text-align: center;
   overflow: hidden;
 
-  & h1 {
+  & h2 {
     font-size: 50px;
     line-height: 1.26;
     letter-spacing: 2.5px;
@@ -18,14 +18,14 @@ section.close-up {
 
   & > p {
     width: min(916px, 70%);
-    margin-top: 19px;
+    margin-top: 33px;
     line-height: 1.2;
   }
 
   & .slider {
     position: relative;
     width: 100%;
-    margin-top: 60px  ;
+    margin-top: 55px;
   }
 
   & .slider__viewport {
@@ -125,7 +125,7 @@ section.close-up {
     --slider-card-width: 82vw;
     --slider-gap: 24px;
 
-    & h1 {
+    & h2 {
       width: 90%;
       font-size: clamp(32px, 9vw, 50px);
     }
@@ -158,6 +158,20 @@ section.close-up {
     & .slider__control--next {
       right: 16px;
     }
+  }
+}
+
+@media (max-width: 600px) {
+  section.close-up {
+    --slider-card-width: 86vw;
+    --slider-gap: 12px;
+    & > p { width: calc(100% - var(--page-gutter) * 2); }
+    & .slider { margin-top: 40px; }
+    & .slider__slide { aspect-ratio: 4 / 3; }
+    & .slider__control { width: 36px; height: 36px; }
+    & .slider__control span { font-size: 30px; }
+    & .slider__control--previous { left: 8px; }
+    & .slider__control--next { right: 8px; }
   }
 }
 

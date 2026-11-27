@@ -1,0 +1,4 @@
+.ambient-video__toggle { position: absolute; z-index: 3; right: 32px; bottom: 30px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255,255,255,.85); border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; cursor: pointer; }
+.ambient-video__toggle svg { width: 22px; height: 22px; }
+.features-hero .ambient-video__toggle { top: 96px; bottom: auto; }
+@media (max-width: 600px) { .ambient-video__toggle { right: 20px; bottom: 20px; width: 40px; height: 40px; } .features-hero .ambient-video__toggle { top: 82px; bottom: auto; } }

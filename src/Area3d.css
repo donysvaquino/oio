@@ -1,62 +1,33 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+section.area3d { position: relative; height: 866px; width: 100%; margin: 0; text-align: center; }
+.area3d .title3D { position: absolute; z-index: 2; top: 62px; left: 50%; transform: translateX(-50%); width: 755px; max-width: calc(100% - 48px); font-size: 60px; }
+.area3d .paragrafo { position: absolute; z-index: 2; top: 244px; left: 50%; transform: translateX(-50%); width: 828px; max-width: calc(100% - 48px); }
+.area3d .oculos3d { position: absolute; top: 148px; left: 50%; transform: translateX(-50%); width: 775px; max-width: 70%; height: 775px; object-fit: contain; }
+.area3d .statsArea { position: absolute; z-index: 2; top: 728px; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, 1fr); width: 852px; }
+.area3d .stats { border-right: 1px solid #999; }
+.area3d .stats:last-child { border-right: 0; }
+.area3d .stats strong { display: block; margin: 0; font: 500 27px "Orbitron", sans-serif; }
+.area3d .stats p { margin-top: 4px; font-size: 12px; text-transform: uppercase; }
+.area3d .button { position: absolute; z-index: 3; top: 816px; left: 50%; transform: translateX(-50%); }
+.area3d + .section-block { margin-top: 138px; }
 
-section.area3d {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  margin-top: 10vh;
-  justify-content: center;
-  flex-direction: column;
+@media (max-width: 900px) {
+  section.area3d { height: 800px; }
+  .area3d .title3D { font-size: 48px; }
+  .area3d .paragrafo { top: 210px; }
+  .area3d .oculos3d { top: 180px; width: 650px; height: 600px; }
+  .area3d .statsArea { top: 660px; width: min(90%, 750px); }
+  .area3d .button { top: 760px; }
+}
 
-  & .title3D {
-    font-size: 60px;
-    width: 40%;
-    text-align: center;
-    font-weight: 600;
-  }
-
-  & .paragrafo {
-    color: grey;
-    width: 50%;
-    text-align: center;
-    margin-top: 30px;
-  }
-
-  & .oculos3d {
-    width: 900px;
-    margin-top: 60px;
-    margin-bottom: 60px;
-  }
-
-  & .statsArea {
-    display: flex;
-    width: 60%;
-    justify-content: space-between;
-    margin-bottom: 70px;
-
-    & .stats {
-      border-right: 1px solid;
-      width: 25%;
-      text-align: center;
-
-      & h2 {
-        font-family: "Orbitron", sans-serif;
-        font-size: 30px;
-        font-weight: 500;
-      }
-
-      & p {
-        text-transform: uppercase;
-        font-size: 16px;
-        color: grey;
-        margin: 0;
-        width: 100%;
-      }
-    }
-
-    & :nth-child(4) {
-      border-right: none;
-    }
-  }
+@media (max-width: 600px) {
+  section.area3d { height: auto; min-height: 730px; padding: 64px var(--page-gutter) 0; }
+  .area3d .title3D, .area3d .paragrafo, .area3d .oculos3d, .area3d .statsArea, .area3d .button { position: relative; top: auto; left: auto; transform: none; }
+  .area3d .title3D { width: 100%; max-width: none; font-size: clamp(28px, 8vw, 36px); }
+  .area3d .paragrafo { width: 100%; max-width: none; margin-top: 20px; }
+  .area3d .oculos3d { width: min(100%, 420px); max-width: none; height: auto; aspect-ratio: 1; margin: -10px auto -22px; }
+  .area3d .statsArea { grid-template-columns: repeat(2, 1fr); width: 100%; gap: 16px 0; }
+  .area3d .stats:nth-child(2) { border-right: 0; }
+  .area3d .stats strong { font-size: 20px; }
+  .area3d .button { margin: 28px auto 0; }
+  .area3d + .section-block { margin-top: 72px; }
 }

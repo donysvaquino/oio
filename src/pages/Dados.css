@@ -1,0 +1,78 @@
+.data-intro { padding-top: 92px; }
+.data-intro .section-intro h1 { max-width: 826px; }
+.data-intro .section-intro p { max-width: 839px; min-height: 72px; }
+.data-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; width: min(calc(100% - 48px), 1384px); margin: 80px auto 0; }
+.data-metrics { padding: 0; list-style: none; }
+.data-metrics li { padding-inline: 65px; text-align: center; }
+.data-metrics li + li { border-left: 1px solid #c8c8c8; }
+.data-metrics strong { font: 600 40px "Montserrat", sans-serif; white-space: nowrap; }
+.data-metrics p { min-height: 96px; margin-top: 22px; }
+.data-chart { width: min(calc(100% - 48px), 1192px); margin: 125px auto 0; }
+.data-chart h2 { margin-bottom: 64px; font: 600 30px "Montserrat", sans-serif; letter-spacing: .05em; }
+.data-chart__table { width: 100%; border-collapse: separate; border-spacing: 0 52px; table-layout: fixed; font: 500 20px "Montserrat", sans-serif; }
+.data-chart__table th { width: 230px; text-align: left; font-weight: 500; }
+.data-chart__table td { padding-left: 16px; }
+.data-chart__table td:last-child { width: 155px; text-align: right; }
+.data-chart__track { height: 53px; overflow: hidden; border-radius: 50px; background: #d9d9d9; }
+.data-chart__track div { height: 100%; border-radius: inherit; background: #080808; }
+.data-chart > p { min-height: 48px; margin-top: 67px; }
+.data-chart .data-chart__source { min-height: 0; margin-top: 24px; font-size: 16px; }
+.data-chart__source a { color: #183f75; }
+.data-process.section-block { margin-top: 102px; }
+.data-process .section-intro { gap: 20px; }
+.data-process__content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 6vw, 100px); margin-top: 66px; }
+.data-process__image { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 30px; }
+.data-process__text { max-width: 570px; }
+.data-process__text h3 { margin: 0 0 28px; font: 600 clamp(24px, 2.4vw, 34px) "Montserrat", sans-serif; line-height: 1.2; }
+.data-process__text p + p { margin-top: 24px; }
+.data-process + .faq { margin-top: 182px; }
+.faq--data summary { min-height: 123px; }
+.faq--data .faq__help { min-height: 48px; }
+.faq--data .button { margin-top: 40px; }
+.faq--data + .banner { margin-top: 130px; }
+
+@media (max-width: 1100px) {
+  .data-metrics li { padding-inline: 28px; }
+}
+
+@media (max-width: 768px) {
+  .data-intro { padding-top: 72px; }
+  .data-metrics { margin-top: 60px; }
+  .data-metrics li { padding-inline: 14px; }
+  .data-metrics strong { font-size: 28px; }
+  .data-metrics p { min-height: 0; font-size: 16px; }
+  .data-chart { margin-top: 88px; }
+  .data-chart h2 { margin-bottom: 44px; font-size: 25px; }
+  .data-chart__table { border-spacing: 0 32px; font-size: 17px; }
+  .data-chart__table th { width: 170px; }
+  .data-chart__table td:last-child { width: 120px; }
+  .data-chart__track { height: 40px; }
+  .data-chart > p { min-height: 0; margin-top: 48px; }
+  .data-process.section-block { margin-top: 88px; }
+  .data-process__content { gap: 32px; margin-top: 44px; }
+  .data-process + .faq { margin-top: 100px; }
+  .faq--data + .banner { margin-top: 100px; }
+}
+
+@media (max-width: 600px) {
+  .data-intro { padding-top: 60px; }
+  .data-metrics { width: calc(100% - var(--page-gutter) * 2); grid-template-columns: 1fr; gap: 0; margin-top: 44px; }
+  .data-metrics li { padding: 24px 0; }
+  .data-metrics li + li { border-left: 0; border-top: 1px solid #c8c8c8; }
+  .data-metrics strong { font-size: 30px; }
+  .data-metrics p { margin-top: 12px; }
+  .data-chart { width: calc(100% - var(--page-gutter) * 2); margin-top: 72px; }
+  .data-chart h2 { font-size: 21px; }
+  .data-chart__table { border-spacing: 0 26px; font-size: 15px; }
+  .data-chart__table th { display: block; width: 100%; margin-bottom: 8px; }
+  .data-chart__table td { padding-left: 0; }
+  .data-chart__table td:last-child { width: 100px; }
+  .data-chart__track { height: 30px; }
+  .data-chart > p { margin-top: 40px; }
+  .data-process.section-block { margin-top: 72px; }
+  .data-process__content { grid-template-columns: 1fr; }
+  .data-process__image { aspect-ratio: 4 / 3; }
+  .data-process__text h3 { margin-bottom: 20px; }
+  .data-process + .faq { margin-top: 72px; }
+  .faq--data + .banner { margin-top: 72px; }
+}

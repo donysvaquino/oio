@@ -1,19 +1,20 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import App from "./App.jsx";
-import { createBrowserRouter } from "react-router-dom";
-import { RouterProvider } from "react-router";
+import Funcionalidades from "./pages/Funcionalidades.jsx";
+import Dados from "./pages/Dados.jsx";
+import SiteLayout from "./components/SiteLayout.jsx";
+import "./index.css";
 
 const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <App />,
-  },
+  { element: <SiteLayout />, children: [
+    { path: "/", element: <App /> },
+    { path: "/funcionalidades", element: <Funcionalidades /> },
+    { path: "/dados", element: <Dados /> },
+  ] },
 ]);
 
 createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <RouterProvider router={router} />
-  </StrictMode>,
+  <StrictMode><RouterProvider router={router} /></StrictMode>,
 );

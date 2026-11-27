@@ -1,36 +1,22 @@
-import Button from "../components/Button";
-import oculos1 from "../assets/oculos1.png";
-import ".././Area3d.css";
+import Button from "./Button";
+import img4 from "../assets/img4.png";
+import "../Area3d.css";
+
+const stats = [
+  ["Sensor", "detecção de obstáculos"],
+  ["Som", "aviso sonoro"],
+  ["Vibração", "aviso tátil"],
+  ["Bengala", "uso combinado"],
+];
 
 export default function Area3d() {
   return (
-    <section className="area3d">
-      <h1 className="title3D">UM MUNDO MAIS CLARO, COM SOM.</h1>
-      <p className="paragrafo">
-        Lore, lorem, lorel lorem ipsum dolor lorem ipsum dolor lorem ipsum dolor
-        lorem ipsum dolor Lore, lorem, lorel lorem ipsum dolor lorem ipsum dolor
-        lorem ipsum lorem ipsum{" "}
-      </p>
-      <img src={oculos1} className="oculos3d" alt="oculos" />
-      <div className="statsArea">
-        <div className="stats">
-          <h2>8hrs</h2>
-          <p>Vida da Bateria</p>
-        </div>
-        <div className="stats">
-          <h2>8hrs</h2>
-          <p>Vida da Bateria</p>
-        </div>
-        <div className="stats">
-          <h2>8hrs</h2>
-          <p>Vida da Bateria</p>
-        </div>
-        <div className="stats">
-          <h2>8hrs</h2>
-          <p>Vida da Bateria</p>
-        </div>
-      </div>
-      <Button />
+    <section className="area3d" id="produto">
+      <h2 className="title3D">UM MUNDO MAIS CLARO, COM SOM.</h2>
+      <p className="paragrafo">O OIO usa sensores para perceber obstáculos à frente e comunicar alertas por som e vibração. O protótipo foi concebido como complemento da bengala.</p>
+      <img src={img4} className="oculos3d" alt="Renderização dos óculos OIO: armação preta, lentes escuras e componentes na região frontal." />
+      <div className="statsArea">{stats.map(([name, detail]) => <div className="stats" key={name}><strong>{name}</strong><p>{detail}</p></div>)}</div>
+      <Button href="#especificacoes" />
     </section>
   );
 }

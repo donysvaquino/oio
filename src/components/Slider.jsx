@@ -1,13 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import ".././Slider.css";
 
-import slide1 from "../assets/slide1.png";
-import slide2 from "../assets/slide2.png";
-import slide3 from "../assets/slide3.png";
-import slide4 from "../assets/slide4.png";
-import slide5 from "../assets/slide5.png";
+import img21 from "../assets/img21.png";
+import img22 from "../assets/img22.png";
+import img23 from "../assets/img23.png";
+import img24 from "../assets/img24.png";
+import img25 from "../assets/img25.png";
 
-const slides = [slide1, slide2, slide3, slide4, slide5];
+const slides = [
+  [img21, "Visão em três quartos dos óculos OIO pretos, com lentes escuras e componentes frontais."],
+  [img22, "Detalhe de uma lente escura dos óculos OIO, com dois componentes circulares e um ponto luminoso na armação."],
+  [img23, "Detalhe da ponte e das plaquetas nasais dos óculos OIO."],
+  [img24, "Detalhe da ponta de uma haste preta dos óculos OIO."],
+  [img25, "Vista frontal dos óculos OIO pretos com lentes escuras e componentes circulares."],
+];
 const initialSlide = 2;
 
 export default function Slider() {
@@ -15,8 +21,9 @@ export default function Slider() {
   const currentSlideRef = useRef(initialSlide);
   const sliderRef = useRef(null);
   const slideRefs = useRef([]);
+  const [announceSlide, setAnnounceSlide] = useState(false);
 
-  const goToSlide = (index, behavior = "smooth") => {
+  const centerSlide = (index, behavior = "smooth") => {
     const slider = sliderRef.current;
     const slide = slideRefs.current[index];
 
@@ -24,16 +31,22 @@ export default function Slider() {
 
     const left =
       slide.offsetLeft - (slider.clientWidth - slide.clientWidth) / 2;
-    slider.scrollTo({ left, behavior });
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : behavior;
+    slider.scrollTo({ left, behavior: motion });
+  };
+
+  const goToSlide = (index) => {
+    centerSlide(index);
     currentSlideRef.current = index;
     setCurrentSlide(index);
+    setAnnounceSlide(true);
   };
 
   useEffect(() => {
-    goToSlide(initialSlide, "instant");
+    centerSlide(initialSlide, "instant");
 
     const centerCurrentSlide = () =>
-      goToSlide(currentSlideRef.current, "instant");
+      centerSlide(currentSlideRef.current, "instant");
     window.addEventListener("resize", centerCurrentSlide);
 
     return () => window.removeEventListener("resize", centerCurrentSlide);
@@ -59,25 +72,14 @@ export default function Slider() {
     setCurrentSlide(closestSlide.index);
   };
 
-  const handleKeyDown = (event) => {
-    if (event.key === "ArrowLeft" && currentSlide > 0) {
-      goToSlide(currentSlide - 1);
-    }
-
-    if (event.key === "ArrowRight" && currentSlide < slides.length - 1) {
-      goToSlide(currentSlide + 1);
-    }
-  };
-
   return (
     <section className="close-up" aria-labelledby="close-up-title">
-      <h1 id="close-up-title">Um olhar mais aproximado</h1>
+      <h2 id="close-up-title">Um olhar mais aproximado</h2>
       <p>
-        Lore, lorem, lorel lorem ipsum dolor lorem ipsum dolor lorem ipsum dolor
-        lorem ipsum dolor Lore, lorem
+        Explore diferentes ângulos e detalhes do desenho conceitual dos óculos.
       </p>
 
-      <div className="slider">
+      <div className="slider" role="region" aria-roledescription="carrossel" aria-label="Detalhes dos óculos OIO">
         <button
           className="slider__control slider__control--previous"
           type="button"
@@ -91,22 +93,19 @@ export default function Slider() {
         <div
           className="slider__viewport"
           ref={sliderRef}
-          tabIndex="0"
-          aria-label="Detalhes do OIO"
-          onKeyDown={handleKeyDown}
           onScroll={updateCurrentSlide}
         >
           <ul className="slider__track">
-            {slides.map((image, index) => (
+            {slides.map(([image, alt], index) => (
               <li
                 className="slider__slide"
                 key={image}
+                aria-hidden={index !== currentSlide}
                 ref={(slide) => {
                   slideRefs.current[index] = slide;
                 }}
-                aria-label={`Imagem ${index + 1} de ${slides.length}`}
               >
-                <img src={image} alt={`Detalhe do OIO ${index + 1}`} />
+                <img src={image} alt={alt} />
               </li>
             ))}
           </ul>
@@ -122,6 +121,9 @@ export default function Slider() {
           <span aria-hidden="true">›</span>
         </button>
       </div>
+      <p className="visually-hidden" role="status" aria-live="polite">
+        {announceSlide ? `Imagem ${currentSlide + 1} de ${slides.length}: ${slides[currentSlide][1]}` : ""}
+      </p>
     </section>
   );
 }

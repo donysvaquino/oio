@@ -1,13 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>oio</title>
+    <title>OIO — óculos assistivos</title>
+    <script src="https://seeb-widget.pages.dev/widget.js" defer></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="seeb-content-wrapper">
+      <div id="root"></div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      new window.VLibras.Widget({ position: "L" });
+    </script>
   </body>
 </html>

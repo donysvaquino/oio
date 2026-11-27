@@ -1,16 +1,27 @@
-# React + Vite
+# OIO
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site do projeto OIO, desenvolvido com React, React Router e Vite.
 
-Currently, two official plugins are available:
+## Executar localmente
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Verificar e compilar
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run lint
+npm run build
+```
 
-## Expanding the ESLint configuration
+O build gera os arquivos prontos para publicação na pasta `dist/`. Essa pasta é gerada automaticamente e não precisa entrar no Git.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Publicar na Vercel
+
+Importe este repositório na Vercel. Use o preset **Vite**, o comando de build `npm run build` e a pasta de saída `dist` (normalmente detectados automaticamente). O arquivo `vercel.json` mantém as rotas `/funcionalidades` e `/dados` acessíveis também quando abertas diretamente ou atualizadas no navegador.
+
+## Ajustes restantes
+
+Consulte `ACESSIBILIDADE_PENDENTE.md` para a revisão de conteúdo, mídia e acessibilidade antes da publicação definitiva. O formulário de contato ainda é demonstrativo.
