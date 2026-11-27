@@ -11,7 +11,7 @@ export default function LoadingScreen() {
     let exitTimer;
     let removeVideoListeners = () => {};
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const minimumTime = new Promise((resolve) => setTimeout(resolve, reducedMotion ? 0 : 950));
+    const minimumTime = new Promise((resolve) => setTimeout(resolve, reducedMotion ? 0 : 1700));
     const heroVideo = document.querySelector("[data-nav-hero] video");
     const heroReady = !heroVideo || heroVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA || heroVideo.error
       ? Promise.resolve()
@@ -33,8 +33,8 @@ export default function LoadingScreen() {
     Promise.all([minimumTime, document.fonts?.ready ?? Promise.resolve(), heroReady]).then(() => {
       if (!active) return;
       setPhase("brand");
-      brandTimer = setTimeout(() => setPhase("exit"), reducedMotion ? 0 : 600);
-      exitTimer = setTimeout(() => setPhase("done"), reducedMotion ? 0 : 1300);
+      brandTimer = setTimeout(() => setPhase("exit"), reducedMotion ? 0 : 700);
+      exitTimer = setTimeout(() => setPhase("done"), reducedMotion ? 0 : 1450);
     });
 
     return () => {
