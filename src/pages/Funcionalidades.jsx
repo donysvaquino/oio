@@ -1,8 +1,9 @@
-import compras from "../assets/compras.png";
-import almoco from "../assets/almoco.png";
-import trabalho from "../assets/trabalho.png";
-import img13 from "../assets/img13.png";
+import compras from "../assets/compras.webp";
+import almoco from "../assets/almoco.webp";
+import trabalho from "../assets/trabalho.webp";
+import img13 from "../assets/img13.webp";
 import video3 from "../assets/video3.mp4";
+import video3Poster from "../assets/video3-poster.webp";
 import video4 from "../assets/video4.mp4";
 import ObstacleCards from "../components/ObstacleCards";
 import AmbientVideo from "../components/AmbientVideo";
@@ -47,7 +48,7 @@ export default function Funcionalidades() {
               com mais informação.
             </p>
           </div>
-          <AmbientVideo src={video3} />
+          <AmbientVideo src={video3} poster={video3Poster} />
         </section>
 
         <section className="features-intro">
@@ -58,7 +59,7 @@ export default function Funcionalidades() {
           <div className="container feature-moments">
             {moments.map(([title, image, alt]) => (
               <article key={title}>
-                <img src={image} alt={alt} />
+                <img loading="lazy" decoding="async" src={image} alt={alt} />
                 <h3>{title}</h3>
               </article>
             ))}

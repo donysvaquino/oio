@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import logo from "../../assets/oio-logo.png";
+import logo from "../../assets/oio-logo.webp";
 
 const footerLinks = [
   ["Navegação", [["Home", "/"], ["Funcionalidades", "/funcionalidades"], ["Dados", "/dados"]]],

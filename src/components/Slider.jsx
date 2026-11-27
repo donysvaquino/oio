@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import ".././Slider.css";
 
-import img21 from "../assets/img21.png";
-import img22 from "../assets/img22.png";
-import img23 from "../assets/img23.png";
-import img24 from "../assets/img24.png";
-import img25 from "../assets/img25.png";
+import img21 from "../assets/img21.webp";
+import img22 from "../assets/img22.webp";
+import img23 from "../assets/img23.webp";
+import img24 from "../assets/img24.webp";
+import img25 from "../assets/img25.webp";
 
 const slides = [
   [img21, "Visão em três quartos dos óculos OIO pretos, com lentes escuras e componentes frontais."],
@@ -105,7 +105,7 @@ export default function Slider() {
                   slideRefs.current[index] = slide;
                 }}
               >
-                <img src={image} alt={alt} />
+                <img loading="lazy" decoding="async" src={image} alt={alt} />
               </li>
             ))}
           </ul>

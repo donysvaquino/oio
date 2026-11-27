@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Nav from "./Nav";
+import LoadingScreen from "./LoadingScreen";
 import Footer from "./shared/Footer";
 import SeebAdapter from "./SeebAdapter";
 
@@ -26,6 +27,7 @@ export default function SiteLayout() {
 
   return (
     <>
+      <LoadingScreen />
       <SeebAdapter />
       <a className="skip-link" href="#main-content">Pular para o conteúdo principal</a>
       <Nav key={pathname} overlay={pathname !== "/dados"} />

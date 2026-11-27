@@ -1,13 +1,14 @@
 import video1 from "./assets/video1.mp4";
+import video1Poster from "./assets/video1-poster.webp";
 import video2 from "./assets/video2.mp4";
-import img1 from "./assets/img1.png";
-import img2 from "./assets/img2.png";
-import img3 from "./assets/img3.png";
-import img6 from "./assets/img6.png";
-import img11 from "./assets/img11.png";
-import img12 from "./assets/img12.png";
-import img14 from "./assets/img14.png";
-import img15 from "./assets/img15.png";
+import img1 from "./assets/img1.webp";
+import img2 from "./assets/img2.webp";
+import img3 from "./assets/img3.webp";
+import img6 from "./assets/img6.webp";
+import img11 from "./assets/img11.webp";
+import img12 from "./assets/img12.webp";
+import img14 from "./assets/img14.webp";
+import img15 from "./assets/img15.webp";
 import Area3d from "./components/Area3d";
 import AmbientVideo from "./components/AmbientVideo";
 import Slider from "./components/Slider";
@@ -44,7 +45,7 @@ export default function App() {
       <main id="main-content" aria-labelledby="page-title" tabIndex={-1}>
         <section className="hero" data-nav-hero>
           <h1 id="page-title" className="visually-hidden">OIO: óculos assistivos para detectar obstáculos</h1>
-          <AmbientVideo src={video1} />
+          <AmbientVideo src={video1} poster={video1Poster} />
         </section>
 
         <Area3d />
@@ -54,7 +55,7 @@ export default function App() {
             title="Supere as limitações, expanda sua visão"
             description="O OIO é um protótipo de óculos assistivos que procura obstáculos à frente e comunica avisos por som e vibração. Ele foi pensado para ser usado junto com a bengala."
           />
-          <img
+          <img loading="lazy" decoding="async"
             className="section-media section-media--standard"
             src={img1}
             alt="Pessoa usando óculos escuros em uma rua da cidade."
@@ -66,7 +67,7 @@ export default function App() {
             title="Projetado para aumentar sua independência"
             description="A proposta acrescenta informações sobre objetos suspensos e obstáculos na altura do corpo e da cabeça. Assim, a pessoa pode avaliar o ambiente com o apoio de mais um recurso."
           />
-          <img
+          <img loading="lazy" decoding="async"
             className="section-media section-media--wide"
             src={img2}
             alt="Mulher usando óculos escuros e bengala branca em uma calçada urbana."
@@ -78,7 +79,7 @@ export default function App() {
             title="Como o OIO funciona?"
             description="Sensores do protótipo detectam obstáculos à frente. O sistema processa os sinais e emite alertas sonoros e vibratórios para que a pessoa decida como prosseguir."
           />
-          <img
+          <img loading="lazy" decoding="async"
             className="section-media section-media--diagram"
             src={img3}
             alt="Ilustração conceitual de uma pessoa com bengala e óculos OIO diante de um obstáculo, com faixas de distância para diferentes intensidades de alerta."
@@ -103,7 +104,7 @@ export default function App() {
             description="A ilustração separa visualmente partes dos óculos e mostra a organização prevista para o protótipo."
           />
           <div className="architecture-media">
-            <img
+            <img loading="lazy" decoding="async"
               src={img11}
               alt="Renderização explodida de óculos pretos, com armação, lentes e componentes separados em camadas."
             />
@@ -137,7 +138,7 @@ export default function App() {
           <p>Estimativa inicial de materiais para o protótipo. O valor final depende dos componentes e da produção.</p>
           <div className="cost__details">
             <div className="cost__image">
-              <img
+              <img loading="lazy" decoding="async"
                 src={img6}
                 alt="Detalhe aproximado da haste preta dos óculos OIO."
               />
@@ -184,7 +185,7 @@ export default function App() {
             </article>
           </div>
           <div className="comparison__banner">
-            <img src={img12} alt="Homem usando os óculos OIO em uma rua movimentada." />
+            <img loading="lazy" decoding="async" src={img12} alt="Homem usando os óculos OIO em uma rua movimentada." />
             <div>
               <h3>Pelo resgate da sua independência.</h3>
               <p>

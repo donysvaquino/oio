@@ -104,7 +104,7 @@ export default function VideoPlayer({ src, className = "", title = "Vídeo demon
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="none"
         aria-label={title}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}

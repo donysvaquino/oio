@@ -1,5 +1,5 @@
 import { Banner, Contact, Faq, SectionIntro } from "../components/shared";
-import deteccao from "../assets/deteccao.png";
+import deteccao from "../assets/deteccao.webp";
 import "./Dados.css";
 
 const metrics = [
@@ -39,7 +39,7 @@ export default function Dados() {
         <section className="data-process section-block">
           <SectionIntro title="O que esses dados mostram para o OIO?" />
           <div className="data-process__content container">
-            <img
+            <img loading="lazy" decoding="async"
               className="data-process__image"
               src={deteccao}
               alt="Pessoa usando os óculos OIO; imagem ilustrativa provisória."

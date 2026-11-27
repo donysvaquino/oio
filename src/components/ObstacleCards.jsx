@@ -1,7 +1,7 @@
-import teto from "../assets/teto.png";
-import placa from "../assets/placa.png";
-import galho from "../assets/galho.png";
-import obstrucao from "../assets/obstrucao_suspensa.png";
+import teto from "../assets/teto.webp";
+import placa from "../assets/placa.webp";
+import galho from "../assets/galho.webp";
+import obstrucao from "../assets/obstrucao_suspensa.webp";
 import { SectionIntro } from "./shared";
 import "./ObstacleCards.css";
 
@@ -23,7 +23,7 @@ export default function ObstacleCards() {
         {obstacles.map(([title, description, image, alt]) => (
           <article className="obstacles__card" key={title}>
             <div className="obstacles__image">
-              <img src={image} alt={alt} />
+              <img loading="lazy" decoding="async" src={image} alt={alt} />
               <h3>{title}</h3>
             </div>
             <p>{description}</p>

@@ -1,8 +1,8 @@
 import { MediaPlaceholder, SectionIntro } from "./shared";
-import img17 from "../assets/img17.png";
-import img18 from "../assets/img18.png";
-import img19 from "../assets/img19.png";
-import img20 from "../assets/img20.png";
+import img17 from "../assets/img17.webp";
+import img18 from "../assets/img18.webp";
+import img19 from "../assets/img19.webp";
+import img20 from "../assets/img20.webp";
 import "../pessoas.css";
 
 const people = [

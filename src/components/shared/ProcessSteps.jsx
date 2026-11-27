@@ -1,6 +1,6 @@
-import deteccao from "../../assets/deteccao.png";
-import alerta from "../../assets/alerta.png";
-import desvio from "../../assets/desvio.png";
+import deteccao from "../../assets/deteccao.webp";
+import alerta from "../../assets/alerta.webp";
+import desvio from "../../assets/desvio.webp";
 import MediaPlaceholder from "./MediaPlaceholder";
 
 const steps = [

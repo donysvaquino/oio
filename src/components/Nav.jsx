@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import logo from "../assets/oio-logo.png";
+import logo from "../assets/oio-logo.webp";
 
 const links = [["HOME", "/"], ["FUNCIONALIDADES", "/funcionalidades"], ["DADOS", "/dados"]];
 

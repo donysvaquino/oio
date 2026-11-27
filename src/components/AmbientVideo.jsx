@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./AmbientVideo.css";
 
-export default function AmbientVideo({ src }) {
+export default function AmbientVideo({ src, poster }) {
   const videoRef = useRef(null);
   const [control, setControl] = useState("auto");
   const [playing, setPlaying] = useState(false);
@@ -42,7 +42,7 @@ export default function AmbientVideo({ src }) {
 
   return (
     <>
-      <video ref={videoRef} src={src} autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <video ref={videoRef} src={src} poster={poster} preload="metadata" autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <button className="ambient-video__toggle" type="button" onClick={togglePlayback} aria-label={playing ? "Pausar vídeo de fundo" : "Reproduzir vídeo de fundo"}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           {playing
