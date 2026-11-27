@@ -42,10 +42,10 @@ export default function Funcionalidades() {
       <main id="main-content" aria-labelledby="page-title" tabIndex={-1}>
         <section className="features-hero" data-nav-hero>
           <div>
-            <h1 id="page-title">A mesma rotina, porém melhor.</h1>
+            <h1 id="page-title">O OIO acompanha o caminho.</h1>
             <p>
-              Uma proposta de apoio para perceber obstáculos e seguir o caminho
-              com mais informação.
+              Sensores identificam obstáculos à frente. Alertas sonoros e
+              vibratórios ajudam a perceber o que está no caminho.
             </p>
           </div>
           <AmbientVideo src={video3} poster={video3Poster} />
@@ -53,8 +53,8 @@ export default function Funcionalidades() {
 
         <section className="features-intro">
           <SectionIntro
-            title="O OIO habita nos detalhes do dia a dia"
-            description="Da feira ao trajeto para o trabalho, o OIO foi pensado para acompanhar diferentes momentos da rotina, junto com a bengala."
+            title="Do mercado ao caminho para o trabalho"
+            description="Em diferentes momentos da rotina, o OIO acrescenta alertas sobre obstáculos à frente ao uso da bengala."
           />
           <div className="container feature-moments">
             {moments.map(([title, image, alt]) => (
@@ -68,13 +68,13 @@ export default function Funcionalidades() {
 
         <section className="section-block">
           <SectionIntro
-            title="Segurança e confiança"
-            description="O protótipo combina detecção de obstáculos com avisos sonoros e táteis. O vídeo a seguir apresenta visualmente a proposta."
+            title="Da detecção ao alerta"
+            description="Os sensores enviam sinais ao Arduino Nano, que aciona os avisos por som e vibração quando há um obstáculo à frente."
           />
           <VideoPlayer
             className="feature-wide-media"
             src={video4}
-            title="Vídeo de demonstração da proposta de segurança do OIO"
+            title="Vídeo sobre a detecção e os alertas do OIO"
           />
         </section>
 
@@ -90,8 +90,8 @@ export default function Funcionalidades() {
 
         <section className="section-block">
           <SectionIntro
-            title="Feito para desaparecer no dia a dia"
-            description="O desenho dos óculos busca combinar os componentes do protótipo com uma aparência familiar para uso cotidiano."
+            title="Componentes integrados aos óculos"
+            description="A armação reúne sensores, alertas e os demais componentes em um formato de óculos para acompanhar o uso diário."
           />
           <MediaPlaceholder
             className="feature-lifestyle-media"

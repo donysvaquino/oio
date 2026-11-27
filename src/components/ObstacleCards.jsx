@@ -17,7 +17,7 @@ export default function ObstacleCards() {
     <section className="obstacles section-block">
       <SectionIntro
         title="Ele percebe o que a bengala não alcança"
-        description="O OIO foi pensado para complementar a bengala ao avisar sobre obstáculos suspensos e na altura da cabeça."
+        description="Os alertas do OIO acrescentam informação sobre obstáculos suspensos e na altura da cabeça ao uso da bengala."
       />
       <div className="obstacles__grid container">
         {obstacles.map(([title, description, image, alt]) => (

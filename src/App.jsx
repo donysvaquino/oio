@@ -28,7 +28,7 @@ const components = [
   ["Arduino Nano", "Processa os sinais dos sensores."],
   ["Buzzers", "Oferecem alertas sonoros."],
   ["Motores de vibração", "Transformam a detecção em um alerta tátil."],
-  ["Alimentação", "O protótipo atual recebe energia por conexão USB."],
+  ["Conexão USB", "Fornece energia ao dispositivo."],
 ];
 
 const team = [
@@ -36,7 +36,6 @@ const team = [
   ["Dony Silva", "Programador"],
   ["Enzo Yuri", "Designer"],
   ["Esther Vicente", "Modeladora 3D"],
-  ["Equipe de pesquisa", "Pesquisa"],
 ];
 
 export default function App() {
@@ -52,8 +51,8 @@ export default function App() {
 
         <section className="section-block section1" id="sobre">
           <SectionIntro
-            title="Supere as limitações, expanda sua visão"
-            description="O OIO é um protótipo de óculos assistivos que procura obstáculos à frente e comunica avisos por som e vibração. Ele foi pensado para ser usado junto com a bengala."
+            title="Obstáculos à frente, avisos ao alcance"
+            description="O OIO é um modelo de óculos assistivos que identifica obstáculos à frente e comunica avisos por som e vibração. O dispositivo acompanha o uso da bengala."
           />
           <img loading="lazy" decoding="async"
             className="section-media section-media--standard"
@@ -64,8 +63,8 @@ export default function App() {
 
         <section className="section-block section2">
           <SectionIntro
-            title="Projetado para aumentar sua independência"
-            description="A proposta acrescenta informações sobre objetos suspensos e obstáculos na altura do corpo e da cabeça. Assim, a pessoa pode avaliar o ambiente com o apoio de mais um recurso."
+            title="Atenção também ao que está acima do chão"
+            description="Placas, galhos e outros objetos suspensos podem ficar fora da área percebida pela bengala. O OIO acrescenta avisos sobre obstáculos à frente, inclusive na altura do corpo e da cabeça."
           />
           <img loading="lazy" decoding="async"
             className="section-media section-media--wide"
@@ -77,14 +76,14 @@ export default function App() {
         <section className="section-block section3" id="como-funciona">
           <SectionIntro
             title="Como o OIO funciona?"
-            description="Sensores do protótipo detectam obstáculos à frente. O sistema processa os sinais e emite alertas sonoros e vibratórios para que a pessoa decida como prosseguir."
+            description="Sensores ultrassônicos detectam obstáculos à frente. O Arduino Nano processa os sinais e aciona alertas sonoros e vibratórios para que a pessoa decida como prosseguir."
           />
           <img loading="lazy" decoding="async"
             className="section-media section-media--diagram"
             src={img3}
             alt="Ilustração conceitual de uma pessoa com bengala e óculos OIO diante de um obstáculo, com faixas de distância para diferentes intensidades de alerta."
           />
-          <p className="section-afterword">A imagem acima apresenta uma ideia de níveis de aviso conforme a proximidade do obstáculo. As distâncias mostradas fazem parte da ilustração do conceito e não representam alcance validado do protótipo.</p>
+          <p className="section-afterword">O diagrama mostra como a proximidade de um obstáculo pode ser comunicada por alertas. As distâncias na imagem são ilustrativas.</p>
         </section>
 
         <Slider />
@@ -93,7 +92,7 @@ export default function App() {
         <section className="section-block" id="visao">
           <SectionIntro
             title="Como o OIO enxerga o mundo"
-            description="Este vídeo apresenta a proposta de percepção de obstáculos. Use os controles para reproduzir, pausar e ativar o som."
+            description="Uma visualização dos obstáculos que os sensores procuram identificar à frente dos óculos."
           />
           <VideoPlayer className="world-media" src={video2} title="Vídeo demonstrativo de como o OIO percebe obstáculos" />
         </section>
@@ -101,7 +100,7 @@ export default function App() {
         <section className="section-block" id="arquitetura">
           <SectionIntro
             title="Arquitetura do OIO"
-            description="A ilustração separa visualmente partes dos óculos e mostra a organização prevista para o protótipo."
+            description="Armação, lentes e componentes do OIO em uma vista separada das partes dos óculos."
           />
           <div className="architecture-media">
             <img loading="lazy" decoding="async"
@@ -113,13 +112,13 @@ export default function App() {
 
         <section className="section-block specs" id="especificacoes">
           <SectionIntro
-            title="Especificações Técnicas"
-            description="Componentes informados para o protótipo atual. As especificações podem mudar durante o desenvolvimento."
+            title="Componentes do OIO"
+            description="As peças utilizadas no OIO e a função de cada uma."
           />
           <div className="specs__table-wrap">
             <table className="specs__table">
-              <caption className="visually-hidden">Componentes do protótipo OIO e suas funções</caption>
-              <thead><tr><th scope="col">Componente</th><th scope="col">Função no protótipo</th></tr></thead>
+              <caption className="visually-hidden">Componentes do OIO e suas funções</caption>
+              <thead><tr><th scope="col">Componente</th><th scope="col">Função no OIO</th></tr></thead>
               <tbody>
             {components.map(([name, description]) => (
               <tr key={name}><th scope="row">{name}</th><td>{description}</td></tr>
@@ -131,11 +130,11 @@ export default function App() {
 
         <section className="section-block cost" id="preco">
           <SectionIntro
-            title="Tecnologia Assistiva não deveria ser um luxo"
-            description="O OIO foi pensado com peças e componentes acessíveis."
+            title="Tecnologia assistiva ao alcance de mais pessoas"
+            description="O OIO usa componentes acessíveis para unir tecnologia assistiva e custo de produção reduzido."
           />
           <strong className="cost__price">~R$300,00</strong>
-          <p>Estimativa inicial de materiais para o protótipo. O valor final depende dos componentes e da produção.</p>
+          <p>Custo estimado dos materiais do protótipo finalizado; não é preço de venda.</p>
           <div className="cost__details">
             <div className="cost__image">
               <img loading="lazy" decoding="async"
@@ -144,10 +143,10 @@ export default function App() {
               />
             </div>
             <div>
-              <h3>Carcaça impressa em 3D</h3>
+              <h3>Carcaça modelada em 3D</h3>
               <p>
-                A carcaça planejada para impressão 3D permite testar e ajustar
-                o formato durante o desenvolvimento.
+                A modelagem da carcaça define a posição da armação e dos
+                componentes eletrônicos dos óculos.
               </p>
             </div>
           </div>
@@ -155,8 +154,8 @@ export default function App() {
 
         <section className="section-block comparison">
           <SectionIntro
-            title="Não sozinhos, mas combinados."
-            description="O OIO complementa o uso da bengala tradicional."
+            title="OIO e bengala, juntos no caminho"
+            description="A bengala identifica o piso e obstáculos próximos ao chão. O OIO acrescenta avisos para objetos à frente e acima dessa área."
           />
           <div className="comparison__grid">
             <article>
@@ -187,10 +186,10 @@ export default function App() {
           <div className="comparison__banner">
             <img loading="lazy" decoding="async" src={img12} alt="Homem usando os óculos OIO em uma rua movimentada." />
             <div>
-              <h3>Pelo resgate da sua independência.</h3>
+              <h3>Mais informação para escolher o próximo passo.</h3>
               <p>
-                O OIO foi pensado para complementar a bengala tradicional,
-                acrescentando avisos para objetos suspensos e acima do solo.
+                Os alertas do OIO ajudam a perceber objetos suspensos enquanto
+                a bengala continua fazendo parte do deslocamento.
               </p>
             </div>
           </div>
@@ -198,8 +197,8 @@ export default function App() {
 
         <section className="section-block team" id="equipe">
           <SectionIntro
-            title="Criado por pessoas, para pessoas."
-            description="Conheça quem está construindo o OIO."
+            title="Equipe OIO"
+            description="As pessoas por trás da documentação, da programação, do design e da modelagem do OIO."
           />
           <div className="team__grid">
             {team.map(([name, role]) => (
@@ -210,11 +209,6 @@ export default function App() {
               </article>
             ))}
           </div>
-          <p className="team__afterword">
-            O projeto reúne pesquisa, programação, design e modelagem para
-            explorar uma solução de mobilidade assistiva. Os perfis acima
-            apresentam a equipe e suas frentes de trabalho.
-          </p>
         </section>
 
         <Faq />

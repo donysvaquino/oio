@@ -18,7 +18,8 @@ Este arquivo registra as melhorias identificadas na revisão de outubro de 2026.
 - [x] Corrigir a ordem de foco do menu móvel. Fechar com Esc e devolver o foco ao botão.
 - [x] Gerenciar o foco quando o React Router troca de rota, com título e foco no conteúdo principal.
 - [x] Revisar a hierarquia de títulos, inclusive os títulos do rodapé.
-- [ ] Revisar com a equipe as descrições provisórias do produto, nomes de pessoas e estimativas de custo antes de publicar. Confirmar afirmações sobre funções e desempenho por meio de testes do protótipo.
+- [x] Confirmar com a equipe a lista de peças, a estimativa de R$ 300 para materiais e que o protótipo está finalizado. Remover personagens fictícios da seção de pessoas.
+- [ ] Confirmar afirmações sobre alcance e desempenho por meio de testes documentados do protótipo antes de publicá-las.
 - [ ] Revisar as alternativas das imagens com pessoas cegas; manter `alt=""` apenas nas decorativas e detalhar diagramas complexos conforme a necessidade do teste.
 
 ## Prioridade alta — mídia e dados
@@ -31,8 +32,9 @@ Este arquivo registra as melhorias identificadas na revisão de outubro de 2026.
 ## Prioridade média — formulário e apresentação
 
 - [x] Mostrar os rótulos do formulário de contato permanentemente e indicar os campos obrigatórios.
-- [x] Identificar claramente que o formulário ainda é demonstrativo.
-- [ ] Conectar o formulário a um envio real. Quando houver envio, apresentar erros por campo, confirmação acessível e foco apropriado.
+- [x] Informar que os dados enviados pelo formulário são processados por um serviço externo.
+- [x] Conectar o formulário ao FormSubmit, com estado de envio, confirmação e erro acessíveis.
+- [ ] Confirmar o link de ativação recebido em `oiosensorial@gmail.com` e testar uma mensagem entregue na caixa de entrada. Revisar erros por campo e foco após o envio.
 - [ ] Testar zoom de texto a 200%, zoom de página a 400%, largura equivalente a 320 px e espaçamento de texto aumentado. Corrigir tamanhos fixos, cortes por `overflow` e sobreposição.
 - [ ] Medir contraste de texto e controles, sobretudo texto branco sobre imagens e vídeos. Testar foco visível e modos de alto contraste do sistema.
 - [ ] Rever textos pequenos (12–13 px) e aumentar quando prejudicarem a leitura.

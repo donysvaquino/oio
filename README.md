@@ -24,4 +24,4 @@ Importe este repositório na Vercel. Use o preset **Vite**, o comando de build `
 
 ## Ajustes restantes
 
-Consulte `ACESSIBILIDADE_PENDENTE.md` para a revisão de conteúdo, mídia e acessibilidade antes da publicação definitiva. O formulário de contato ainda é demonstrativo.
+Consulte `ACESSIBILIDADE_PENDENTE.md` para a revisão de conteúdo, mídia e acessibilidade antes da publicação definitiva. O formulário de contato usa o FormSubmit para entregar mensagens a `oiosensorial@gmail.com`. Antes da primeira entrega, confirme o link de ativação enviado pelo FormSubmit para essa caixa. O serviço processa os dados enviados pelos visitantes.

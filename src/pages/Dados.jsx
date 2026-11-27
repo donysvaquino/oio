@@ -18,7 +18,7 @@ export default function Dados() {
     <>
       <main id="main-content" aria-labelledby="page-title" tabIndex={-1}>
         <section className="data-intro">
-          <SectionIntro as="h1" titleId="page-title" title="Dados sobre deficiência visual no Brasil" description="Os resultados preliminares da amostra do Censo 2022 ajudam a dimensionar as dificuldades funcionais no país e dão contexto à proposta do OIO." />
+          <SectionIntro as="h1" titleId="page-title" title="Deficiência visual no Brasil em números" description="O Censo 2022 registra milhões de pessoas com muita dificuldade ou impossibilidade de enxergar. Esses dados ajudam a entender por que a mobilidade acessível importa." />
           <ul className="data-metrics">
             {metrics.map(([value, description]) => <li key={value}><strong>{value}</strong><p>{description}</p></li>)}
           </ul>
@@ -42,12 +42,12 @@ export default function Dados() {
             <img loading="lazy" decoding="async"
               className="data-process__image"
               src={deteccao}
-              alt="Pessoa usando os óculos OIO; imagem ilustrativa provisória."
+              alt="Imagem ilustrativa de uma pessoa usando os óculos OIO."
             />
             <div className="data-process__text">
-              <h3>Dados que reforçam a necessidade de mais autonomia</h3>
-              <p>O Censo 2022 mostra que milhões de brasileiros têm muita dificuldade ou impossibilidade de enxergar, mesmo com óculos ou lentes. Esse cenário reforça a importância de pensar em soluções que apoiem a mobilidade no dia a dia.</p>
-              <p>O OIO propõe um recurso complementar: identificar obstáculos à frente e avisar a pessoa por som e vibração. A informação ajuda a perceber o ambiente, enquanto a escolha do caminho continua com quem usa o dispositivo.</p>
+              <h3>Mobilidade começa com acesso à informação</h3>
+              <p>Segundo o Censo 2022, 7,9 milhões de pessoas no Brasil têm muita dificuldade ou impossibilidade de enxergar, mesmo com óculos ou lentes. Para quem se desloca pela cidade, reconhecer obstáculos no caminho é parte da autonomia.</p>
+              <p>O OIO usa sensores para identificar objetos à frente e avisar por som e vibração. Ele complementa a bengala, especialmente diante de obstáculos suspensos, sem tirar de quem o usa a decisão sobre como seguir.</p>
             </div>
           </div>
         </section>

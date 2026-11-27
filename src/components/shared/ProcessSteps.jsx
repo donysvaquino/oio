@@ -5,7 +5,7 @@ import MediaPlaceholder from "./MediaPlaceholder";
 
 const steps = [
   ["Detecção", "Os sensores procuram obstáculos à frente, inclusive acima do alcance da bengala.", deteccao, "Pessoa usando os óculos OIO; círculos ilustram a detecção à frente."],
-  ["Alerta", "O protótipo avisa sobre a presença de um obstáculo por som e vibração.", alerta, "Vista lateral de uma pessoa com os óculos OIO; ondas ilustram o alerta."],
+  ["Alerta", "O OIO avisa sobre a presença de um obstáculo por som e vibração.", alerta, "Vista lateral de uma pessoa com os óculos OIO; ondas ilustram o alerta."],
   ["Ação", "Com o aviso, a pessoa pode avaliar o caminho e decidir como prosseguir.", desvio, "Pessoa com óculos e bengala caminhando ao lado de uma jardineira elevada."],
 ];
 

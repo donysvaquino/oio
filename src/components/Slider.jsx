@@ -76,7 +76,7 @@ export default function Slider() {
     <section className="close-up" aria-labelledby="close-up-title">
       <h2 id="close-up-title">Um olhar mais aproximado</h2>
       <p>
-        Explore diferentes ângulos e detalhes do desenho conceitual dos óculos.
+        Veja a armação, as lentes e a posição dos componentes em diferentes ângulos.
       </p>
 
       <div className="slider" role="region" aria-roledescription="carrossel" aria-label="Detalhes dos óculos OIO">

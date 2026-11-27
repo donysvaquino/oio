@@ -152,8 +152,6 @@ img.media-placeholder {
 .contact__grid > div p {
   text-align: left;
 }
-.contact__email { margin-top: 20px; overflow-wrap: anywhere; }
-.contact__email a { color: #183f75; text-underline-offset: 3px; }
 .contact form {
   display: flex;
   flex-direction: column;
@@ -206,11 +204,14 @@ img.media-placeholder {
   min-height: 57px;
   margin-top: 33px;
 }
+.contact__honeypot { display: none !important; }
+.contact .button:disabled { cursor: wait; opacity: .65; }
 .contact__notice {
   margin-top: 18px;
   text-align: left;
   font-size: 16px;
 }
+.contact__privacy { margin-top: 18px; text-align: left; font-size: 14px; line-height: 1.5; }
 
 .footer {
   margin-top: 160px;
