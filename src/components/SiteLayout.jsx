@@ -27,7 +27,7 @@ export default function SiteLayout() {
 
   return (
     <>
-      <LoadingScreen />
+      <LoadingScreen key={pathname} />
       <SeebAdapter />
       <a className="skip-link" href="#main-content">Pular para o conteúdo principal</a>
       <Nav key={pathname} overlay={pathname !== "/dados"} />

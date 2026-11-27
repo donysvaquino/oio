@@ -7,29 +7,39 @@ export default function LoadingScreen() {
 
   useEffect(() => {
     let active = true;
-    let started = false;
     let brandTimer;
     let exitTimer;
-    const timeout = setTimeout(showBrand, 2600);
-
-    function showBrand() {
-      if (!active || started) return;
-      started = true;
-      clearTimeout(timeout);
-      setPhase("brand");
-      brandTimer = setTimeout(() => setPhase("exit"), 550);
-      exitTimer = setTimeout(() => setPhase("done"), 950);
-    }
-
-    const pageLoaded = document.readyState === "complete"
+    let removeVideoListeners = () => {};
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const minimumTime = new Promise((resolve) => setTimeout(resolve, reducedMotion ? 0 : 950));
+    const heroVideo = document.querySelector("[data-nav-hero] video");
+    const heroReady = !heroVideo || heroVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA || heroVideo.error
       ? Promise.resolve()
-      : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
-    const minimumTime = new Promise((resolve) => setTimeout(resolve, 650));
-    Promise.all([pageLoaded, document.fonts?.ready ?? Promise.resolve(), minimumTime]).then(showBrand);
+      : new Promise((resolve) => {
+        const finish = () => {
+          heroVideo.removeEventListener("loadeddata", finish);
+          heroVideo.removeEventListener("error", finish);
+          resolve();
+        };
+        heroVideo.addEventListener("loadeddata", finish);
+        heroVideo.addEventListener("error", finish);
+        if (heroVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA || heroVideo.error) finish();
+        removeVideoListeners = () => {
+          heroVideo.removeEventListener("loadeddata", finish);
+          heroVideo.removeEventListener("error", finish);
+        };
+      });
+
+    Promise.all([minimumTime, document.fonts?.ready ?? Promise.resolve(), heroReady]).then(() => {
+      if (!active) return;
+      setPhase("brand");
+      brandTimer = setTimeout(() => setPhase("exit"), reducedMotion ? 0 : 600);
+      exitTimer = setTimeout(() => setPhase("done"), reducedMotion ? 0 : 1300);
+    });
 
     return () => {
       active = false;
-      clearTimeout(timeout);
+      removeVideoListeners();
       clearTimeout(brandTimer);
       clearTimeout(exitTimer);
     };

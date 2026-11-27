@@ -144,6 +144,9 @@
   .feature-moments article {
     aspect-ratio: 4 / 3;
   }
+  .feature-moments article img {
+    object-position: center top;
+  }
   .feature-moments h3 {
     top: 22px;
     font-size: 22px;
