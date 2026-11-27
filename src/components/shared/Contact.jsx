@@ -14,6 +14,7 @@ export default function Contact() {
         <div>
           <h2 id="contact-title">Contato</h2>
           <p>Este formulário é demonstrativo. O envio de mensagens ainda não está disponível.</p>
+          <p className="contact__email">Para falar com a equipe, escreva para <a href="mailto:oiosensorial@gmail.com">oiosensorial@gmail.com</a>.</p>
         </div>
         <form onSubmit={handleSubmit} aria-labelledby="contact-title" aria-describedby="contact-instructions">
           <p className="contact__instructions" id="contact-instructions">Todos os campos são obrigatórios.</p>
