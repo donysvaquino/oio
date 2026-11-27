@@ -36,6 +36,7 @@ const team = [
   ["Dony Silva", "Programador"],
   ["Enzo Yuri", "Designer"],
   ["Esther Vicente", "Modeladora 3D"],
+  ["Julia Alves", "Pesquisadora"],
 ];
 
 export default function App() {
