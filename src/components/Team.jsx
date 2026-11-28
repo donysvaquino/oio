@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
 const members = [
-  { name: "Caio Laurini", role: "Documentador", photo: "", bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", instagram: "laurini_03" },
-  { name: "Dony Silva", role: "Programador", photo: "", bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", instagram: "donyaquino" },
-  { name: "Enzo Yuri", role: "Designer", photo: "", bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", instagram: "enzoyuuri" },
-  { name: "Esther Vicente", role: "Modeladora 3D", photo: "", bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", instagram: "xsvicente_" },
-  { name: "Julia Alves", role: "Pesquisadora", photo: "", bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", instagram: "julialvessb" },
+  { name: "Caio Laurini", role: "Documentador", photo: "", bio: "Caio tem interesse em seguir na área do Direito. Para ele, soluções acessíveis ajudam a tornar a tecnologia mais justa e presente na vida de todos.", instagram: "laurini_03" },
+  { name: "Dony Silva", role: "Programador", photo: "", bio: "Dony gosta de tecnologia e de descobrir como ela pode resolver problemas do dia a dia. No OIO, vê uma oportunidade de usar esse interesse para ampliar a acessibilidade.", instagram: "donyaquino" },
+  { name: "Enzo Yuri", role: "Designer", photo: "", bio: "Enzo se interessa por design e por formas de tornar a experiência digital mais inclusiva. Acredita que um bom projeto deve ser claro, acessível e útil para diferentes pessoas.", instagram: "enzoyuuri" },
+  { name: "Esther Vicente", role: "Modeladora 3D", photo: "", bio: "Esther gosta da área de tecnologia e acredita que ela pode abrir caminhos para mais pessoas. Seu interesse é criar soluções que unam funcionalidade, acessibilidade e uso no cotidiano.", instagram: "xsvicente_" },
+  { name: "Julia Alves", role: "Pesquisadora", photo: "", bio: "Julia gosta de ajudar outras pessoas e valoriza ideias que fazem diferença na rotina. Para ela, a tecnologia é mais útil quando pode ser acessível e atender necessidades reais.", instagram: "julialvessb" },
 ];
 
 function Portrait({ member, large = false }) {
