@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
 const members = [
-  { name: "Caio Laurini", role: "Documentador", photo: "", bio: "Caio tem interesse em seguir na área do Direito. Para ele, soluções acessíveis ajudam a tornar a tecnologia mais justa e presente na vida de todos.", instagram: "laurini_03" },
-  { name: "Dony Silva", role: "Programador", photo: "", bio: "Dony gosta de tecnologia e de descobrir como ela pode resolver problemas do dia a dia. No OIO, vê uma oportunidade de usar esse interesse para ampliar a acessibilidade.", instagram: "donyaquino" },
-  { name: "Enzo Yuri", role: "Designer", photo: "", bio: "Enzo se interessa por design e por formas de tornar a experiência digital mais inclusiva. Acredita que um bom projeto deve ser claro, acessível e útil para diferentes pessoas.", instagram: "enzoyuuri" },
-  { name: "Esther Vicente", role: "Modeladora 3D", photo: "", bio: "Esther gosta da área de tecnologia e acredita que ela pode abrir caminhos para mais pessoas. Seu interesse é criar soluções que unam funcionalidade, acessibilidade e uso no cotidiano.", instagram: "xsvicente_" },
-  { name: "Julia Alves", role: "Pesquisadora", photo: "", bio: "Julia gosta de ajudar outras pessoas e valoriza ideias que fazem diferença na rotina. Para ela, a tecnologia é mais útil quando pode ser acessível e atender necessidades reais.", instagram: "julialvessb" },
+  { name: "Caio Laurini", role: "Documentador", photo: "", bio: "Quero seguir no Direito e acredito que a tecnologia também deve ser justa e acessível.", instagram: "laurini_03" },
+  { name: "Dony Silva", role: "Programador", photo: "", bio: "Gosto de tecnologia e quero usá-la para tornar o dia a dia mais acessível.", instagram: "donyaquino" },
+  { name: "Enzo Yuri", role: "Designer", photo: "", bio: "Quero usar o design para criar experiências digitais mais claras e inclusivas.", instagram: "enzoyuuri" },
+  { name: "Esther Vicente", role: "Modeladora 3D", photo: "", bio: "Gosto de tecnologia e de criar soluções que facilitem a vida de mais pessoas.", instagram: "xsvicente_" },
+  { name: "Julia Alves", role: "Pesquisadora", photo: "", bio: "Gosto de ajudar pessoas e quero que a tecnologia seja útil e acessível no dia a dia.", instagram: "julialvessb" },
 ];
 
 function Portrait({ member, large = false }) {

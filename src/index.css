@@ -469,7 +469,7 @@ section[id] {
 .team__dialog-copy h2 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; }
 .team__dialog-copy p { margin-top: 12px; }
 .team__dialog-role { font-weight: 600; }
-.team__dialog-bio { line-height: 1.5; }
+.team__dialog-bio { font-size: 16px; line-height: 1.45; }
 .team__dialog-copy a { display: inline-flex; align-items: center; gap: 9px; margin-top: 24px; color: #080808; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .team__dialog-copy a svg { flex: none; width: 22px; height: 22px; }
 .team__dialog-close {
@@ -565,5 +565,6 @@ section[id] {
   .team__dialog-content { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
   .team__portrait--large { max-height: min(42dvh, 320px); }
   .team__dialog-copy { padding: 0 4px 8px; }
+  .team__dialog-bio { font-size: 15px; }
   .team__afterword { width: calc(100% - var(--page-gutter) * 2); min-height: 0; margin-top: 40px; }
 }
