@@ -36,7 +36,7 @@ export default function Contact() {
       setNotice("Mensagem enviada. Obrigado por entrar em contato!");
     } catch {
       setStatus("error");
-      setNotice("Não foi possível enviar a mensagem agora. Tente novamente mais tarde.");
+      setNotice("Não foi possível enviar a mensagem agora. Tente novamente mais tarde ou escreva para oiosensorial@gmail.com.");
     }
   }
 

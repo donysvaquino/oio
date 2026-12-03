@@ -8,3 +8,21 @@
 .avaliacoes-lista__autor { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: 14px; }
 .avaliacoes-lista__autor strong { color: #080808; font: 600 15px "Montserrat", sans-serif; }
 .avaliacoes-lista__vazio { margin: 48px auto 0; text-align: center; }
+
+/* Títulos menores para não cortar em telas estreitas */
+.avaliacoes-intro .section-intro h1 { font-size: clamp(30px, 4.6vw, 48px); letter-spacing: .04em; overflow-wrap: anywhere; }
+.avaliacoes-form .contact__grid { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; }
+.avaliacoes-form h2, .avaliacoes-lista .section-intro h2 { font-size: clamp(22px, 2.6vw, 32px); letter-spacing: .03em; line-height: 1.25; overflow-wrap: anywhere; }
+.avaliacoes-lista__texto { font-size: 16px; }
+
+@media (max-width: 900px) {
+  .avaliacoes-form .contact__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .avaliacoes-intro { padding-top: 72px; }
+  .avaliacoes-form.section-block { margin-top: 64px; }
+  .avaliacoes-lista.section-block { margin-top: 80px; }
+}
+@media (max-width: 600px) {
+  .avaliacoes-intro .section-intro h1 { font-size: clamp(26px, 8vw, 32px); }
+  .avaliacoes-form h2, .avaliacoes-lista .section-intro h2 { font-size: clamp(20px, 6vw, 24px); }
+  .avaliacoes-lista__itens li { padding: 24px; border-radius: 22px; }
+}
