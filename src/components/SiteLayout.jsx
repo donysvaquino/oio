@@ -4,6 +4,7 @@ import Nav from "./Nav";
 import LoadingScreen from "./LoadingScreen";
 import Footer from "./shared/Footer";
 import SeebAdapter from "./SeebAdapter";
+import DraggableA11y from "./DraggableA11y";
 
 const pageTitles = {
   "/": "Início | OIO",
@@ -30,6 +31,7 @@ export default function SiteLayout() {
     <>
       <LoadingScreen />
       <SeebAdapter />
+      <DraggableA11y />
       <a className="skip-link" href="#main-content">Pular para o conteúdo principal</a>
       <Nav key={pathname} overlay={pathname !== "/dados" && pathname !== "/avaliacoes"} />
       <Outlet />

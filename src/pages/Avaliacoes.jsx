@@ -44,6 +44,7 @@ export default function Avaliacoes() {
     try {
       await addDoc(colecao, {
         nome: String(fields.get("nome") || "").trim(),
+        perfil: fields.get("perfil") === "aluno" ? "aluno" : "visitante",
         comentario: String(fields.get("comentario") || "").trim(),
         criadoEm: serverTimestamp(),
       });
@@ -77,6 +78,11 @@ export default function Avaliacoes() {
             <p className="contact__instructions" id="avaliacao-instrucoes">Todos os campos são obrigatórios.</p>
             <label htmlFor="avaliacao-nome">Seu nome</label>
             <input id="avaliacao-nome" name="nome" autoComplete="name" placeholder="Seu nome" minLength={2} maxLength={60} required />
+            <fieldset className="avaliacoes-perfil">
+              <legend>Você é</legend>
+              <label><input type="radio" name="perfil" value="aluno" required /><span>Aluno</span></label>
+              <label><input type="radio" name="perfil" value="visitante" /><span>Visitante</span></label>
+            </fieldset>
             <label htmlFor="avaliacao-comentario">Comentário</label>
             <textarea id="avaliacao-comentario" name="comentario" placeholder="Escreva sua opinião sobre o OIO" minLength={5} maxLength={500} required />
             <input className="contact__honeypot" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
@@ -96,7 +102,7 @@ export default function Avaliacoes() {
           {comentarios.map((c) => (
             <li key={c.id}>
               <p className="avaliacoes-lista__texto">{c.comentario}</p>
-              <p className="avaliacoes-lista__autor"><strong>{c.nome}</strong>{formatarData(c.criadoEm) && <time>{formatarData(c.criadoEm)}</time>}</p>
+              <p className="avaliacoes-lista__autor"><strong>{c.nome}{c.perfil && <span className="avaliacoes-lista__perfil">{c.perfil === "aluno" ? "Aluno" : "Visitante"}</span>}</strong>{formatarData(c.criadoEm) && <time>{formatarData(c.criadoEm)}</time>}</p>
             </li>
           ))}
         </ul>

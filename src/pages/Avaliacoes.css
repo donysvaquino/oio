@@ -26,3 +26,12 @@
   .avaliacoes-form h2, .avaliacoes-lista .section-intro h2 { font-size: clamp(20px, 6vw, 24px); }
   .avaliacoes-lista__itens li { padding: 24px; border-radius: 22px; }
 }
+
+.avaliacoes-perfil { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 12px; margin: 0 0 20px; padding: 0; border: 0; }
+.avaliacoes-perfil legend { margin-bottom: 10px; padding: 0; font: 500 16px "Montserrat", sans-serif; color: #080808; }
+.avaliacoes-perfil label { position: relative; margin: 0; }
+.avaliacoes-perfil input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; padding: 0; }
+.avaliacoes-perfil span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 1px solid #c8c8c8; border-radius: 50px; background: #fff; color: #080808; font: 500 15px "Montserrat", sans-serif; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.avaliacoes-perfil input:checked + span { border-color: #080808; background: #080808; color: #fff; }
+.avaliacoes-perfil input:focus-visible + span { outline: 3px solid #2457e6; outline-offset: 3px; }
+.avaliacoes-lista__perfil { display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 50px; background: #efefef; color: #444; font: 500 11px "Montserrat", sans-serif; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; }
