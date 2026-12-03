@@ -49,6 +49,8 @@ export default function OculosViewer({ onReady }) {
     controls.enablePan = false;
     controls.enableZoom = false; // não sequestra a rolagem da página
     controls.rotateSpeed = 0.9;
+    controls.minPolarAngle = Math.PI * 0.33; // evita ver de cima/baixo demais
+    controls.maxPolarAngle = Math.PI * 0.58;
     controls.autoRotateSpeed = 1.4;
     canvas.style.touchAction = "pan-y"; // no celular, o gesto vertical continua rolando a página
 
@@ -60,7 +62,8 @@ export default function OculosViewer({ onReady }) {
       const h = host.clientHeight || 1;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      camera.position.setLength(Math.max(4.4, 4.4 / Math.min(1, camera.aspect)));
+      // distância que mantém o modelo inteiro no quadro em qualquer ângulo
+      camera.position.setLength(Math.max(4.1, 1.7 / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect)));
       camera.updateProjectionMatrix();
     };
     const ro = new ResizeObserver(resize);
