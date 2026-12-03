@@ -1,7 +1,12 @@
 section.area3d { position: relative; height: 866px; width: 100%; margin: 0; text-align: center; }
 .area3d .title3D { position: absolute; z-index: 2; top: 62px; left: 50%; transform: translateX(-50%); width: 755px; max-width: calc(100% - 48px); font-size: 60px; }
 .area3d .paragrafo { position: absolute; z-index: 2; top: 244px; left: 50%; transform: translateX(-50%); width: 828px; max-width: calc(100% - 48px); }
-.area3d .oculos3d { position: absolute; top: 148px; left: 50%; transform: translateX(-50%); width: 775px; max-width: 70%; height: 775px; object-fit: contain; }
+.area3d .oculos3d { position: absolute; top: 148px; left: 50%; transform: translateX(-50%); width: 775px; max-width: 70%; height: 775px; }
+.area3d .oculos3d__fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .6s; }
+.area3d .oculos3d--ready .oculos3d__fallback { opacity: 0; pointer-events: none; }
+.area3d .oculos3d__canvas { position: absolute; inset: 0; }
+.area3d .oculos3d__canvas canvas { display: block; width: 100%; height: 100%; cursor: grab; outline-offset: -2px; }
+.area3d .oculos3d__canvas canvas:active { cursor: grabbing; }
 .area3d .statsArea { position: absolute; z-index: 2; top: 728px; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, 1fr); width: 852px; }
 .area3d .stats { border-right: 1px solid #999; }
 .area3d .stats:last-child { border-right: 0; }
