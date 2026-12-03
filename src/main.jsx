@@ -12,6 +12,7 @@ const router = createBrowserRouter([
     { path: "/", element: <App /> },
     { path: "/funcionalidades", element: <Funcionalidades /> },
     { path: "/dados", element: <Dados /> },
+    { path: "/avaliacoes", lazy: async () => ({ Component: (await import("./pages/Avaliacoes.jsx")).default }) },
   ] },
 ]);
 

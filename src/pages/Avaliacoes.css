@@ -1,0 +1,10 @@
+.avaliacoes-intro { padding-top: 92px; }
+.avaliacoes-intro .section-intro p { max-width: 700px; }
+.avaliacoes-form.section-block { margin-top: 96px; }
+.avaliacoes-lista.section-block { margin-top: 120px; margin-bottom: 40px; }
+.avaliacoes-lista__itens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; width: min(calc(100% - 48px), 1192px); margin: 56px auto 0; padding: 0; list-style: none; }
+.avaliacoes-lista__itens li { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 32px; border: 1px solid #d9d9d9; border-radius: 30px; background: #fff; }
+.avaliacoes-lista__texto { margin: 0; color: #080808; font: 500 17px/1.6 "Montserrat", sans-serif; overflow-wrap: anywhere; white-space: pre-line; }
+.avaliacoes-lista__autor { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: 14px; }
+.avaliacoes-lista__autor strong { color: #080808; font: 600 15px "Montserrat", sans-serif; }
+.avaliacoes-lista__vazio { margin: 48px auto 0; text-align: center; }

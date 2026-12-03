@@ -1,7 +1,7 @@
-export default function SectionIntro({ title, description, className = "", as: Heading = "h2" }) {
+export default function SectionIntro({ title, description, className = "", as: Heading = "h2", titleId }) {
   return (
     <div className={`section-intro ${className}`.trim()}>
-      <Heading>{title}</Heading>
+      <Heading id={titleId}>{title}</Heading>
       {description && <p>{description}</p>}
     </div>
   );

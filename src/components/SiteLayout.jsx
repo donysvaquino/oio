@@ -9,6 +9,7 @@ const pageTitles = {
   "/": "Início | OIO",
   "/funcionalidades": "Funcionalidades | OIO",
   "/dados": "Dados | OIO",
+  "/avaliacoes": "Nos avalie | OIO",
 };
 
 export default function SiteLayout() {
@@ -30,7 +31,7 @@ export default function SiteLayout() {
       <LoadingScreen />
       <SeebAdapter />
       <a className="skip-link" href="#main-content">Pular para o conteúdo principal</a>
-      <Nav key={pathname} overlay={pathname !== "/dados"} />
+      <Nav key={pathname} overlay={pathname !== "/dados" && pathname !== "/avaliacoes"} />
       <Outlet />
       <Footer />
     </>

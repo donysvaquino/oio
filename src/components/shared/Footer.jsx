@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import logo from "../../assets/oio-logo.webp";
 
 const footerLinks = [
-  ["Navegação", [["Home", "/"], ["Funcionalidades", "/funcionalidades"], ["Dados", "/dados"]]],
+  ["Navegação", [["Home", "/"], ["Funcionalidades", "/funcionalidades"], ["Dados", "/dados"], ["Nos avalie", "/avaliacoes"]]],
   ["Ajuda", [["Perguntas frequentes", "#faq"], ["Contato", "#contato"]]],
 ];
 

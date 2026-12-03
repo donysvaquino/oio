@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import logo from "../assets/oio-logo.webp";
 
-const links = [["HOME", "/"], ["FUNCIONALIDADES", "/funcionalidades"], ["DADOS", "/dados"]];
+const links = [["HOME", "/"], ["FUNCIONALIDADES", "/funcionalidades"], ["DADOS", "/dados"], ["AVALIE", "/avaliacoes"]];
 
 export default function Nav({ overlay = false }) {
   const [transparent, setTransparent] = useState(overlay);
