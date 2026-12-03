@@ -6,7 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const MODEL_URL = `${import.meta.env.BASE_URL}models/oio-oculos.glb`;
 
-export default function OculosViewer({ onReady }) {
+export default function OculosViewer({ onReady, onInteract }) {
   const hostRef = useRef(null);
 
   useEffect(() => {
@@ -51,10 +51,11 @@ export default function OculosViewer({ onReady }) {
     controls.rotateSpeed = 0.9;
     controls.minPolarAngle = Math.PI * 0.33; // evita ver de cima/baixo demais
     controls.maxPolarAngle = Math.PI * 0.58;
-    controls.autoRotateSpeed = 1.4;
     canvas.style.touchAction = "pan-y"; // no celular, o gesto vertical continua rolando a página
 
-    const holder = new THREE.Group();
+    const holder = new THREE.Group(); // flutuar + balançar
+    const spin = new THREE.Group();   // giro pelo teclado
+    holder.add(spin);
     scene.add(holder);
 
     const resize = () => {
@@ -80,31 +81,35 @@ export default function OculosViewer({ onReady }) {
       MODEL_URL,
       (gltf) => {
         if (disposed) return;
-        holder.add(gltf.scene);
+        spin.add(gltf.scene);
         onReady?.();
       },
       undefined,
       (err) => console.error("Falha ao carregar o modelo 3D", err),
     );
 
-    controls.addEventListener("start", () => { interacting = true; });
+    controls.addEventListener("start", () => { interacting = true; onInteract?.(); });
     controls.addEventListener("end", () => { interacting = false; idleSince = performance.now(); });
     const onKey = (e) => {
-      if (e.key === "ArrowLeft") holder.rotation.y -= 0.2;
-      else if (e.key === "ArrowRight") holder.rotation.y += 0.2;
+      if (e.key === "ArrowLeft") { spin.rotation.y -= 0.2; onInteract?.(); }
+      else if (e.key === "ArrowRight") { spin.rotation.y += 0.2; onInteract?.(); }
     };
     canvas.addEventListener("keydown", onKey);
 
     const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
     io.observe(host);
 
+    let sway = 0;
     renderer.setAnimationLoop(() => {
       if (!visible) return;
       const t = clock.getElapsedTime();
       if (!reduceMotion) {
-        holder.position.y = Math.sin(t * 1.2) * 0.06;
-        holder.rotation.z = Math.sin(t * 0.8) * 0.02;
-        controls.autoRotate = !interacting && performance.now() - idleSince > 2000;
+        // flutua e balança de um lado para o outro; para quando a pessoa pega e volta depois de um tempo parado
+        const idle = !interacting && performance.now() - idleSince > 1800;
+        sway += ((idle ? 1 : 0) - sway) * 0.04;
+        holder.position.y = Math.sin(t * 1.5) * 0.1;
+        holder.rotation.z = Math.sin(t * 1.1) * 0.035;
+        holder.rotation.y = Math.sin(t * 0.7) * 0.6 * sway;
       }
       controls.update();
       renderer.render(scene, camera);
@@ -132,7 +137,7 @@ export default function OculosViewer({ onReady }) {
       renderer.forceContextLoss();
       canvas.remove();
     };
-  }, [onReady]);
+  }, [onReady, onInteract]);
 
   return <div ref={hostRef} className="oculos3d__canvas" />;
 }
