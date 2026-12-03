@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from "react";
+import caio from "../assets/equipe-caio-laurini.webp";
+import dony from "../assets/equipe-dony-silva.webp";
+import enzo from "../assets/equipe-enzo-yuri.webp";
+import esther from "../assets/equipe-esther-vicente.webp";
+import julia from "../assets/equipe-julia-alves.webp";
 
 const members = [
-  { name: "Caio Laurini", role: "Documentador", photo: "", bio: "Quero seguir no Direito e acredito que a tecnologia também deve ser justa e acessível.", instagram: "laurini_03" },
-  { name: "Dony Silva", role: "Programador", photo: "", bio: "Gosto de tecnologia e quero usá-la para tornar o dia a dia mais acessível.", instagram: "donyaquino" },
-  { name: "Enzo Yuri", role: "Designer", photo: "", bio: "Quero usar o design para criar experiências digitais mais claras e inclusivas.", instagram: "enzoyuuri" },
-  { name: "Esther Vicente", role: "Modeladora 3D", photo: "", bio: "Gosto de tecnologia e de criar soluções que facilitem a vida de mais pessoas.", instagram: "xsvicente_" },
-  { name: "Julia Alves", role: "Pesquisadora", photo: "", bio: "Gosto de ajudar pessoas e quero que a tecnologia seja útil e acessível no dia a dia.", instagram: "julialvessb" },
+  { name: "Caio Laurini", role: "Documentador", photo: caio, bio: "Quero seguir no Direito e acredito que a tecnologia também deve ser justa e acessível.", instagram: "laurini_03" },
+  { name: "Dony Silva", role: "Programador", photo: dony, bio: "Gosto de tecnologia e quero usá-la para tornar o dia a dia mais acessível.", instagram: "donyaquino" },
+  { name: "Enzo Yuri", role: "Designer", photo: enzo, bio: "Quero usar o design para criar experiências digitais mais claras e inclusivas.", instagram: "enzoyuuri" },
+  { name: "Esther Vicente", role: "Modeladora 3D", photo: esther, bio: "Gosto de tecnologia e de criar soluções que facilitem a vida de mais pessoas.", instagram: "xsvicente_" },
+  { name: "Julia Alves", role: "Pesquisadora", photo: julia, bio: "Gosto de ajudar pessoas e quero que a tecnologia seja útil e acessível no dia a dia.", instagram: "julialvessb" },
 ];
 
 function Portrait({ member, large = false }) {
   return member.photo ? (
-    <img className={`team__portrait${large ? " team__portrait--large" : ""}`} src={member.photo} alt={`Foto de ${member.name}`} />
+    <img loading="lazy" decoding="async" className={`team__portrait${large ? " team__portrait--large" : ""}`} src={member.photo} alt={`Foto de ${member.name}`} />
   ) : (
     <div className={`team__portrait team__portrait--empty${large ? " team__portrait--large" : ""}`} aria-hidden="true">
       {member.name.split(" ").map((part) => part[0]).join("")}
